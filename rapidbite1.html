@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Case Study: RapidBite — End-to-End Food Delivery Redesign</title>
+    <style>
+        :root {
+            --bg-color: #ffffff;
+            --text-primary: #111111;
+            --text-secondary: #555555;
+            --accent-gradient: linear-gradient(135deg, #ff8c00 0%, #ff4d24 100%);
+            --subtle-orange: #fff5f0;
+            --soft-yellow: #fffdf0;
+            --accent: #ff4d24;
+            --transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Layout */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        section {
+            padding: 120px 0;
+        }
+
+        /* Typography */
+        h1 {
+            font-size: clamp(2.8rem, 9vw, 5rem);
+            font-weight: 800;
+            line-height: 1;
+            letter-spacing: -0.05em;
+            margin-bottom: 24px;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 40px;
+            letter-spacing: -0.03em;
+        }
+
+        h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--accent);
+        }
+
+        p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 750px;
+            margin-bottom: 30px;
+        }
+
+        .highlight-box {
+            background: var(--subtle-orange);
+            padding: 40px;
+            border-radius: 24px;
+            border-left: 6px solid var(--accent);
+            margin: 40px 0;
+        }
+
+        /* Hero */
+        .hero {
+            padding: 160px 0 100px;
+            background: var(--soft-yellow);
+            position: relative;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: linear-gradient(to top, white, transparent);
+        }
+
+        .hero-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 50px;
+            margin-top: 80px;
+        }
+
+        .meta-item span {
+            display: block;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+        }
+
+        .meta-item p {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 0;
+            font-size: 1.1rem;
+        }
+
+        /* Images */
+        .image-container {
+            margin: 60px 0;
+            text-align: center;
+        }
+
+        .image-wrapper {
+            background-color: #fff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+            transition: var(--transition);
+            display: inline-block;
+            width: 100%;
+        }
+
+        .image-wrapper:hover {
+            transform: translateY(-8px) scale(1.01);
+            box-shadow: 0 30px 60px rgba(255, 77, 36, 0.1);
+        }
+
+        img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .caption {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            margin-top: 20px;
+            font-style: italic;
+        }
+
+        /* Grid layouts */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 60px;
+            margin: 80px 0;
+            align-items: start;
+        }
+
+        .three-col {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        /* Section Backgrounds */
+        .bg-gradient {
+            background: linear-gradient(180deg, #fff 0%, var(--soft-yellow) 100%);
+        }
+
+        .bg-orange {
+            background: var(--subtle-orange);
+        }
+
+        /* Metrics */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 50px;
+        }
+
+        .metric-card {
+            padding: 40px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            text-align: left;
+            transition: var(--transition);
+        }
+
+        .metric-card:hover {
+            background: var(--accent-gradient);
+        }
+
+        .metric-card:hover * {
+            color: white !important;
+        }
+
+        .metric-value {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--accent);
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .metric-label {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        /* Buttons/CTA */
+        .section-tag {
+            display: inline-block;
+            padding: 8px 20px;
+            background: var(--accent-gradient);
+            color: white;
+            border-radius: 100px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+        }
+
+        /* Footer */
+        footer {
+            padding: 100px 0;
+            background: #111;
+            color: white;
+            text-align: center;
+        }
+
+        footer p {
+            color: #888;
+            margin: 0 auto;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .three-col {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .three-col {
+                grid-template-columns: 1fr;
+            }
+            .hero-meta {
+                gap: 30px;
+            }
+            h1 {
+                font-size: 3.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="container">
+            <span class="section-tag">UX/UI Case Study</span>
+            <h1>RapidBite: <br>Elevating the Food Delivery Journey.</h1>
+            <p>A comprehensive redesign of the ordering experience, from landing to delivery tracking, including a robust business management suite for restaurants.</p>
+            
+            <div class="hero-meta">
+                <div class="meta-item">
+                    <span>Role</span>
+                    <p>Lead Product Designer</p>
+                </div>
+                <div class="meta-item">
+                    <span>Scope</span>
+                    <p>B2C & B2B Ecosystem</p>
+                </div>
+                <div class="meta-item">
+                    <span>Tools</span>
+                    <p>Figma, Prototyping</p>
+                </div>
+                <div class="meta-item">
+                    <span>Timeline</span>
+                    <p>6 Weeks</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Overview & Problem -->
+    <section id="overview" class="container">
+        <div class="grid">
+            <div>
+                <h3>The Challenge</h3>
+                <h2>Connecting Hunger with Efficiency</h2>
+                <p>The food delivery market is saturated. To stand out, RapidBite needed to solve two core issues: friction in user onboarding for customers and complex, unintuitive data management for restaurant partners.</p>
+                <div class="highlight-box">
+                    <strong>The Goal:</strong> Create a seamless "food journey" that feels personal for the diner and powerful for the business owner.
+                </div>
+            </div>
+            <div class="image-container">
+                <div class="image-wrapper">
+                    <img src="WhatsApp%20Image%202026-04-02%20at%2021.44.14.jpeg" alt="RapidBite Brand Entry">
+                </div>
+                <p class="caption">The cohesive brand entry point for all users.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Onboarding Flow -->
+    <section class="bg-orange">
+        <div class="container">
+            <h3>Phase 01: Onboarding</h3>
+            <h2>Personalized Entry Paths</h2>
+            <p>We introduced a dual-entry system that immediately identifies user intent, reducing irrelevance and cognitive load.</p>
+            
+            <div class="grid three-col">
+                <div class="image-container">
+                    <div class="image-wrapper">
+                        <img src="WhatsApp%20Image%202026-04-02%20at%2021.44.141.jpeg" alt="Role Selection">
+                    </div>
+                    <p class="caption">Clear Role Distinction</p>
+                </div>
+                <div class="image-container">
+                    <div class="image-wrapper">
+                        <img src="WhatsApp%20Image%202026-04-02%20at%2021.44.15.jpeg" alt="Location Flow">
+                    </div>
+                    <p class="caption">High-Intent Location Targeting</p>
+                </div>
+                <div class="image-container">
+                    <div class="image-wrapper">
+                        <img src="WhatsApp%20Image%202026-04-02%20at%2021.44.151.jpeg" alt="Information Capture">
+                    </div>
+                    <p class="caption">Streamlined Data Entry</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Customer Experience -->
+    <section class="container">
+        <h3>Phase 02: Discovery & Selection</h3>
+        <h2>Helping Users Choose Faster</h2>
+        <p>The discovery phase was optimized using map-based exploration and card-based menus with clear "Chef's Specials" tags to aid decision-making.</p>
+        
+        <div class="grid">
+            <div class="image-container">
+                <div class="image-wrapper">
+                    <img src="WhatsApp%20Image%202026-04-02%20at%2021.44.17.jpeg" alt="Find Restaurants">
+                </div>
+                <p class="caption">Interactive Map Discovery</p>
+            </div>
+            <div class="image-container">
+                <div class="image-wrapper">
+                    <img src="WhatsApp%20Image%202026-04-02%20at%2021.44.17%20%281%29.jpeg" alt="Menu Layout">
+                </div>
+                <p class="caption">Clean, Visual Menu Hierarchy</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Checkout & Cart -->
+    <section class="bg-gradient">
+        <div class="container">
+            <h3>Phase 03: The Checkout</h3>
+            <h2>Frictionless Conversion</h2>
+            <p>Our research showed users drop off most during cart adjustments and payment. We implemented a single-page cart with persistent "Proceed" actions and clear coupon visibility.</p>
+            
+            <div class="grid three-col">
+                <div class="image-container">
+                    <div class="image-wrapper">
+                        <img src="WhatsApp%20Image%202026-04-02%20at%2021.44.17%20%282%29.jpeg" alt="Your Cart">
+                    </div>
+                    <p class="caption">Consolidated Order Review</p>
+                </div>
+                <div class="image-container">
+                    <div class="image-wrapper">
+                        <img src="WhatsApp%20Image%202026-04-02%20at%2021.44.18.jpeg" alt="Order Summary">
+                    </div>
+                    <p class="caption">Transparent Pricing Summary</p>
+                </div>
+                <div class="image-container">
+                    <div class="image-wrapper">
+                        <img src="WhatsApp%20Image%202026-04-02%20at%2021.44.18%20%281%29.jpeg" alt="Payment Options">
+                    </div>
+                    <p class="caption">One-Tap Payment Selection</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fulfillment & History -->
+    <section class="container">
+        <h3>Phase 04: Fulfillment</h3>
+        <h2>Real-Time Reassurance</h2>
+        <p>Post-purchase anxiety is solved through live tracking and immediate visual feedback on order status.</p>
+        
+        <div class="grid">
+            <div class="image-container">
+                <div class="image-wrapper">
+                    <img src="WhatsApp%20Image%202026-04-02%20at%2021.44.18%20%282%29.jpeg" alt="Tracking">
+                </div>
+                <p class="caption">Live Delivery Status</p>
+            </div>
+            <div class="image-container">
+                <div class="image-wrapper">
+                    <img src="WhatsApp%20Image%202026-04-02%20at%2021.44.16.jpeg" alt="History">
+                </div>
+                <p class="caption">Detailed Order Archive</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Restaurant Management Portal -->
+    <section class="bg-orange">
+        <div class="container">
+            <h3>B2B: Restaurant Suite</h3>
+            <h2>Data-Driven Management</h2>
+            <p>For restaurant partners, the dashboard transforms complex data into actionable insights, helping them manage menus, orders, and growth effortlessly.</p>
+            
+            <div class="grid">
+                <div class="image-container">
+                    <div class="image-wrapper">
+                        <img src="WhatsApp%20Image%202026-04-02%20at%2021.44.181.jpeg" alt="Restaurant Dashboard">
+                    </div>
+                    <p class="caption">Centralized Control Center</p>
+                </div>
+                <div class="image-container">
+                    <div class="image-wrapper">
+                        <img src="WhatsApp%20Image%202026-04-02%20at%2021.44.20.jpeg" alt="Analytics">
+                    </div>
+                    <p class="caption">Advanced Revenue Analytics</p>
+                </div>
+            </div>
+
+            <div class="grid three-col">
+                <div class="image-container">
+                    <div class="image-wrapper">
+                        <img src="WhatsApp%20Image%202026-04-02%20at%2021.44.19%20%281%29.jpeg" alt="Manage Menu">
+                    </div>
+                    <p class="caption">Dynamic Inventory Control</p>
+                </div>
+                <div class="image-container">
+                    <div class="image-wrapper">
+                        <img src="WhatsApp%20Image%202026-04-02%20at%2021.44.19.jpeg" alt="Manage Orders">
+                    </div>
+                    <p class="caption">Kitchen Workflow Management</p>
+                </div>
+                <div class="image-container">
+                    <div class="image-wrapper">
+                        <img src="WhatsApp%20Image%202026-04-02%20at%2021.44.20%20%282%29.jpeg" alt="Notification Popup">
+                    </div>
+                    <p class="caption">Instant Order Alerts</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Communication & Settings -->
+    <section class="container">
+        <h3>System Infrastructure</h3>
+        <h2>Profile & Notifications</h2>
+        
+        <div class="grid three-col">
+            <div class="image-container">
+                <div class="image-wrapper">
+                    <img src="WhatsApp%20Image%202026-04-02%20at%2021.44.20%20%281%29.jpeg" alt="Notifications List">
+                </div>
+                <p class="caption">Smart Notification Center</p>
+            </div>
+            <div class="image-container">
+                <div class="image-wrapper">
+                    <img src="WhatsApp%20Image%202026-04-02%20at%2021.44.15%20%281%29.jpeg" alt="Profile">
+                </div>
+                <p class="caption">Consolidated User Profile</p>
+            </div>
+            <div class="image-container">
+                <div class="image-wrapper">
+                    <img src="WhatsApp%20Image%202026-04-02%20at%2021.44.16%20%281%29.jpeg" alt="Settings">
+                </div>
+                <p class="caption">Granular App Preferences</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Section -->
+    <section id="impact" class="bg-orange">
+        <div class="container">
+            <h3>Final Results</h3>
+            <h2>Measuring Success</h2>
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <span class="metric-value">42%</span>
+                    <span class="metric-label">Reduction in Cart Abandonment</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-value">2.5m</span>
+                    <span class="metric-label">Avg. Checkout Speed Improvement</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-value">25%</span>
+                    <span class="metric-label">Increase in Partner Retention</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 RapidBite UX/UI Case Study. Designed by Myiesha Masood.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
